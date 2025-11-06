@@ -87,7 +87,8 @@ You can install the app in two ways:
    gpg --verify KaleidoSwap_0.0.1_x64-setup.exe.sig KaleidoSwap_0.0.1_x64-setup.exe
    ```
 5. Verify the SHA256 checksum of your binary against the one listed in the manifest.txt file.
-6. Run the app by executing the binary.
+6. **Windows Only**: The installer will automatically download and install Microsoft Edge WebView2 Runtime if it's not already present. An internet connection is required during first installation.
+7. Run the app by executing the binary.
 
 ### 2. Building Locally
 
@@ -103,11 +104,13 @@ You can install the app in two ways:
 
 #### Windows-Specific Instructions
 
-1. **Disable RLN Integration (Temporarily)**  
+1. **WebView2 Runtime**
+   KaleidoSwap requires Microsoft Edge WebView2 Runtime. The installer will automatically download and install it if not present (requires internet connection). Alternatively, you can manually install it from [Microsoft's WebView2 download page](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
+2. **Disable RLN Integration (Temporarily)**
    The `rgb-lightning-node` integration is not yet fully supported on Windows. To get started with RLN on Windows, consider using it in a Docker container and connect remotely.
-2. **Install vcpkg**  
+3. **Install vcpkg**
    Use [vcpkg](https://github.com/microsoft/vcpkg) to install libraries like **openssl** and **sqlite3**.
-3. **MSVC for C++ Linking**  
+4. **MSVC for C++ Linking**
    Ensure **Microsoft Visual C++** is installed (usually via Visual Studio or Build Tools).
 
 #### Linux-Specific Instructions
