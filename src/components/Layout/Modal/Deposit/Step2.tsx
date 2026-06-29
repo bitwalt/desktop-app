@@ -125,6 +125,9 @@ export const Step2 = ({ assetId, onBack, onNext }: Props) => {
 
         if (addrRes.data?.address) {
           setOnchainAddress(addrRes.data.address)
+          // Unlock the unified BTC display (QR + addresses) without an extra
+          // "Generate Address" click — `address` gates the result section.
+          setAddress(addrRes.data.address)
         }
         if (
           invoiceRes &&
@@ -562,6 +565,7 @@ export const Step2 = ({ assetId, onBack, onNext }: Props) => {
 
       if (addrRes.data?.address) {
         setOnchainAddress(addrRes.data.address)
+        setAddress(addrRes.data.address)
       }
       if (invoiceRes && !('error' in invoiceRes) && invoiceRes.data?.invoice) {
         setLnInvoiceStr(invoiceRes.data.invoice)
